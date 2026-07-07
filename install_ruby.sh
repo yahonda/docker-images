@@ -55,7 +55,14 @@ case $RUBY_VERSION in
 esac
 
 if test -n "$RUBY_MASTER_COMMIT"; then
-  if test -f /usr/src/ruby/configure.ac; then
+  if test -n "$RUBY_GIT_URL"; then
+    rm -rf /usr/src/ruby
+    git clone "$RUBY_GIT_URL" /usr/src/ruby
+    cd /usr/src/ruby
+    if test -n "$RUBY_GIT_FETCH_REF"; then
+      git fetch origin "$RUBY_GIT_FETCH_REF"
+    fi
+  elif test -f /usr/src/ruby/configure.ac; then
     cd /usr/src/ruby
     git pull --rebase origin
   else

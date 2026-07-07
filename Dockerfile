@@ -52,6 +52,8 @@ COPY tmp/ruby /usr/src/ruby
 ARG optflags
 ARG debugflags
 ARG cppflags
+ARG RUBY_GIT_URL
+ARG RUBY_GIT_FETCH_REF
 
 RUN set -ex && \
 # skip installing gem documentation
@@ -61,7 +63,7 @@ RUN set -ex && \
       echo 'update: --no-document'; \
     } >> /usr/local/etc/gemrc && \
     \
-    PATH=/root/bin:$PATH /tmp/install_ruby.sh
+    PATH=/root/bin:$PATH RUBY_GIT_URL=$RUBY_GIT_URL RUBY_GIT_FETCH_REF=$RUBY_GIT_FETCH_REF /tmp/install_ruby.sh
 
 ### ruby ###
 FROM ghcr.io/ruby/ubuntu:$BASE_IMAGE_TAG AS ruby
